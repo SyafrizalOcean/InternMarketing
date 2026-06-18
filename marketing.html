@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Syafrizal Hidayat — Sales & Marketing Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --bg:#F4F7FC;
+    --ink:#0F2240;
+    --ink-2:#3C4F6B;
+    --ink-3:#6E7F97;
+    --rule:#D8E2F0;
+    --blue:#1E5BD6;
+    --signal:#F2730B;
+    --signal-soft:#FCE3CC;
+    --deep:#0E2249;
+    --display:"Bricolage Grotesque", system-ui, sans-serif;
+    --body:"Newsreader", Georgia, serif;
+    --mono:"Space Mono", ui-monospace, monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:18px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+  }
+  .signal{color:var(--signal)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:46px 0 70px;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 38px, rgba(30,91,214,.07) 38px 39px),
+      var(--bg);
+    border-bottom:1px solid var(--rule);
+    overflow:hidden;
+  }
+  .letterhead{
+    display:flex;justify-content:space-between;align-items:baseline;
+    flex-wrap:wrap;gap:8px;
+    padding-bottom:46px;
+  }
+  .letterhead .name{font-family:var(--mono);font-weight:700;letter-spacing:.04em;font-size:14px;color:var(--blue)}
+  .letterhead .to{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);letter-spacing:.04em}
+
+  .hero h1{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:clamp(34px,6.6vw,72px);
+    line-height:.99;
+    letter-spacing:-.02em;
+    max-width:13ch;
+    margin-bottom:26px;
+  }
+  .hero h1 em{font-style:normal;color:var(--signal)}
+  .hero .lede{
+    font-size:clamp(18px,2.1vw,22px);
+    color:var(--ink-2);
+    max-width:54ch;
+  }
+  .hero .lede b{font-weight:500;color:var(--ink)}
+
+  .rise{opacity:0;transform:translateY(14px)}
+  .loaded .rise{opacity:1;transform:none;transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+  .loaded .d1{transition-delay:.05s}
+  .loaded .d2{transition-delay:.18s}
+  .loaded .d3{transition-delay:.34s}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  .band{padding:74px 0;border-bottom:1px solid var(--rule);background:var(--bg)}
+  .band.dark{background:var(--deep);color:var(--paper);border-bottom:none}
+  .band.dark .eyebrow{color:#8FA6CE}
+  .band.dark .signal{color:#FF9B47}
+
+  .sec-head{margin-bottom:38px;max-width:60ch}
+  .sec-head h2{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(26px,3.8vw,40px);
+    letter-spacing:-.015em;line-height:1.05;margin:10px 0 12px;
+  }
+  .sec-head p{color:var(--ink-2);max-width:54ch}
+  .band.dark .sec-head p{color:#C2D2EC}
+
+  /* ---------- STOCK BOOK ---------- */
+  .ledger-list{border-top:1px solid var(--rule)}
+  .entry{
+    display:grid;
+    grid-template-columns:108px 1fr 168px;
+    gap:18px;
+    padding:22px 4px;
+    border-bottom:1px solid var(--rule);
+    align-items:baseline;
+  }
+  .entry .phase{font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:.04em;line-height:1.5}
+  .entry .body h3{
+    font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;margin-bottom:3px;
+  }
+  .entry .body h3 em{font-style:normal;color:var(--blue)}
+  .entry .body p{color:var(--ink-2);font-size:16.5px;max-width:48ch}
+  .entry .econ{
+    font-family:var(--mono);font-size:12px;color:var(--ink);
+    text-align:right;line-height:1.7;
+  }
+  .entry .econ span{color:var(--signal);font-weight:700}
+  @media(max-width:720px){
+    .entry{grid-template-columns:1fr;gap:6px}
+    .entry .econ{text-align:left;margin-top:4px}
+  }
+
+  .callout{
+    margin-top:34px;
+    font-family:var(--body);
+    font-size:clamp(18px,2.1vw,22px);
+    line-height:1.5;
+    color:var(--ink);
+    max-width:62ch;
+    padding-left:20px;
+    border-left:3px solid var(--signal);
+  }
+  .callout b{color:var(--blue);font-weight:500}
+
+  /* ---------- BRIDGE (data) ---------- */
+  .bridge p{font-size:clamp(18px,2vw,21px);max-width:60ch;color:#CFDDF2}
+  .bridge p + p{margin-top:18px}
+  .bridge b{color:var(--paper);font-weight:500}
+
+  /* ---------- FIT TABLE ---------- */
+  .fit{border-top:1px solid var(--rule)}
+  .fit-row{
+    display:grid;grid-template-columns:230px 1fr;gap:24px;
+    padding:24px 4px;border-bottom:1px solid var(--rule);align-items:start;
+  }
+  .fit-row .need{font-family:var(--display);font-weight:700;font-size:18px}
+  .fit-row .need span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);font-weight:400;margin-bottom:6px}
+  .fit-row .bring{color:var(--ink-2);font-size:16.5px;max-width:52ch}
+  @media(max-width:720px){.fit-row{grid-template-columns:1fr;gap:8px}}
+
+  /* ---------- CLOSE / FOOTER ---------- */
+  .close{padding:84px 0 30px;background:var(--deep);color:var(--paper)}
+  .close .eyebrow{color:#8FA6CE}
+  .close h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.6vw,52px);letter-spacing:-.02em;line-height:1.02;max-width:18ch;margin:14px 0 30px}
+  .close h2 em{font-style:normal;color:#FF9B47}
+  .contacts{display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:54px}
+  .contacts a{
+    font-family:var(--mono);font-size:13px;letter-spacing:.02em;
+    text-decoration:none;color:var(--paper);
+    border:1px solid rgba(255,255,255,.24);
+    padding:11px 16px;border-radius:999px;
+    transition:background .18s ease,border-color .18s ease;
+  }
+  .contacts a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
+  .contacts a.lead{background:var(--signal);border-color:var(--signal);color:#fff;font-weight:700}
+  .contacts a.lead:hover{background:#d96405}
+  .colophon{font-family:var(--mono);font-size:11px;color:#7B8FB4;letter-spacing:.03em;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .rise{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="letterhead rise d1">
+        <span class="name">SYAFRIZAL HIDAYAT</span>
+        <span class="to">Marketing Intern — Slimstock · 2026</span>
+      </div>
+      <h1 class="rise d2">I've been running small <em>supply chains</em> since I was a kid.</h1>
+      <p class="lede rise d3">Vegetables door-to-door, foraged greens, homemade ice cream, then resale and consignment all through university. <b>Different products, one instinct: read the demand, manage the stock, price for the buyer in front of me.</b></p>
+    </div>
+  </header>
+
+  <!-- STOCK BOOK -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">01 — The stock book</span>
+        <h2>Fifteen years of selling, before it had a job title.</h2>
+        <p>None of this was a side project. For most of it, selling was how I covered books, pocket money, and tuition gaps. Here is the ledger, in order.</p>
+      </div>
+
+      <div class="ledger-list reveal">
+        <div class="entry">
+          <div class="phase">CHILDHOOD<br>village</div>
+          <div class="body">
+            <h3>Vegetables &amp; kue, door-to-door</h3>
+            <p>Helped my mother sell fresh produce and homemade cakes around the village. My first counter — and where I learned that showing up every day beats showing up big.</p>
+          </div>
+          <div class="econ">channel · <span>direct B2C</span><br>model · daily route</div>
+        </div>
+
+        <div class="entry">
+          <div class="phase">JUNIOR HIGH<br>SMP</div>
+          <div class="body">
+            <h3>Foraged greens → <em>pecel lele</em> vendors</h3>
+            <p>Couldn't afford the required workbooks, so I gathered wild greens from the forest and sold them wholesale to food stalls. My first B2B account.</p>
+          </div>
+          <div class="econ">channel · <span>wholesale</span><br>goal · buy the books</div>
+        </div>
+
+        <div class="entry">
+          <div class="phase">HIGH SCHOOL<br>boarding</div>
+          <div class="body">
+            <h3>Homemade ice cream</h3>
+            <p>Made it myself and sold it inside the dorm — so the margin was mine to keep. A small batch, a captive market, and full control of the product.</p>
+          </div>
+          <div class="econ">channel · <span>own product</span><br>margin · highest</div>
+        </div>
+
+        <div class="entry">
+          <div class="phase">UNIVERSITY<br>ITB</div>
+          <div class="body">
+            <h3>Used textbooks, liquidated</h3>
+            <p>Sold off my own books once a course was done. High margin per unit, zero reorders — pure inventory clearance.</p>
+          </div>
+          <div class="econ">channel · <span>peer resale</span><br>turnover · one-off</div>
+        </div>
+
+        <div class="entry">
+          <div class="phase">UNIVERSITY<br>ITB</div>
+          <div class="body">
+            <h3>Dry-goods reseller</h3>
+            <p>Distributed a neighbour's dried side dishes to friends across my dorm. Someone else's product, my distribution — selling without holding the risk.</p>
+          </div>
+          <div class="econ">channel · <span>reseller</span><br>risk · none held</div>
+        </div>
+
+        <div class="entry">
+          <div class="phase">UNIVERSITY<br>ITB</div>
+          <div class="body">
+            <h3>Nasi kuning &amp; bakwan, on consignment</h3>
+            <p>Placed food through my student association's fundraisers. I took just IDR&nbsp;1,000 per unit and held no inventory of my own — I competed on volume, not on markup.</p>
+          </div>
+          <div class="econ">margin · <span>Rp 1.000</span><br>play · volume</div>
+        </div>
+
+        <div class="entry">
+          <div class="phase">UNIVERSITY<br>ITB</div>
+          <div class="body">
+            <h3>Second-hand laptops from Singapore</h3>
+            <p>Sourced through my brother-in-law abroad. I owned the demand side — pitching to classmates and over social media — while fulfillment was handled upstream.</p>
+          </div>
+          <div class="econ">channel · <span>cross-border</span><br>i ran · the demand</div>
+        </div>
+      </div>
+
+      <p class="callout reveal">From clearing textbooks at full margin to moving food at a thousand rupiah a piece, I worked the whole trade-off by feel — when to protect margin, when to chase volume, when to skip inventory entirely. <b>That trade-off is exactly what Slimstock builds software to optimize.</b></p>
+    </div>
+  </section>
+
+  <!-- BRIDGE TO DATA -->
+  <section class="band dark bridge">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">02 — Where the data half comes from</span>
+        <h2>I already do the unglamorous part: turning raw data into decisions.</h2>
+      </div>
+      <div class="reveal">
+        <p>My degree is in oceanography, but most of my work is data work. I pull <b>real-time met-ocean feeds from CMEMS and ECMWF</b>, clean them in Python, and load them into spatial databases I maintain in GeoDjango.</p>
+        <p>Then I make them usable — interactive maps and dashboards with full create-read-update-delete interfaces, built so a stakeholder can act on the numbers without reading the code. <b>Mining messy data, keeping a clean database, and shipping something people actually use</b> — that's the day job already.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIT TO THE ROLE -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">03 — Against the job description</span>
+        <h2>What this role asks for, and where I've already done it.</h2>
+      </div>
+      <div class="fit reveal">
+        <div class="fit-row">
+          <div class="need"><span>Data mining</span>Find signal in the mess</div>
+          <div class="bring">I process raw, high-frequency environmental datasets in Python and turn them into structured, query-ready inputs. The format changes; the skill of extracting what matters doesn't.</div>
+        </div>
+        <div class="fit-row">
+          <div class="need"><span>Database management</span>Keep it clean</div>
+          <div class="bring">I design and maintain spatial databases in GeoDjango with full CRUD operations — schema, integrity, and the boring discipline of records that stay correct.</div>
+        </div>
+        <div class="fit-row">
+          <div class="need"><span>CRM administration</span>Know your buyers</div>
+          <div class="bring">Every venture was a CRM in my head: who buys what, who reorders, who to follow up with. I'm ready to run that with real tooling instead of memory.</div>
+        </div>
+        <div class="fit-row">
+          <div class="need"><span>Lead generation</span>Find the demand</div>
+          <div class="bring">Selling laptops and food meant constant outreach — to classmates, through associations, across social media. Finding and qualifying buyers was never a side task; it was the whole job.</div>
+        </div>
+        <div class="fit-row">
+          <div class="need"><span>Marketing operations</span>Make it run</div>
+          <div class="bring">I've coordinated university events for 15,000+ attendees and led 50-person operational teams. I'm comfortable owning the reliable, behind-the-scenes backbone.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <footer class="close">
+    <div class="wrap">
+      <span class="eyebrow">04 — Why this one</span>
+      <h2>A company built on the exact trade-off I've lived. I'd like to learn the <em>science</em> behind the instinct.</h2>
+      <div class="contacts">
+        <a class="lead" href="mailto:hidayatsyafrizal@gmail.com">hidayatsyafrizal@gmail.com</a>
+        <a href="https://www.linkedin.com/in/syafrizal-hidayat" target="_blank" rel="noopener">linkedin.com/in/syafrizal-hidayat</a>
+        <a href="tel:+6285363834049">+62 853-6383-4049</a>
+        <a href="#top">Bandung, ID · open to South Jakarta hybrid</a>
+      </div>
+      <p class="colophon">Portfolio prepared for the Slimstock Marketing Intern application · 2026</p>
+    </div>
+  </footer>
+
+<script>
+  window.addEventListener('load', ()=>document.body.classList.add('loaded'));
+  const io = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('loaded'); io.unobserve(e.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>{ el.classList.add('rise'); io.observe(el); });
+</script>
+</body>
+</html>
